@@ -23,7 +23,7 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -mod=
 
 # dcron runs the sync on a schedule, gh backs the graphql queries, tzdata makes TZ work. upgrade first so a
 # release rebuild picks up alpine security fixes the base image tag has not been rebuilt with yet
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk upgrade --no-cache && apk add --no-cache bash ca-certificates dcron github-cli tzdata
 
 WORKDIR /app
