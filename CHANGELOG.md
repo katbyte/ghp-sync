@@ -1,3 +1,7 @@
+## Unreleased
+
+- **The licence is now AGPL-3.0.** Anyone who runs a changed copy for others over a network must share their changes.
+
 ## v0.5.2 (2026-10-09)
 
 - docker: add a healthcheck; the container reports unhealthy after a scheduled sync fails, and healthy again once one passes ([b63fc81](https://github.com/katbyte/ghp-sync/commit/b63fc81))
