@@ -33,10 +33,10 @@ func parseColumnMappings(args []string) []columnMapping {
 		}
 
 		m := columnMapping{FieldName: arg}
-		if i := strings.LastIndex(arg, ":"); i != -1 {
+		if before, after, ok := strings.CutLast(arg, ":"); ok {
 			var t gh.ItemValueType
 			known := true
-			switch strings.ToLower(arg[i+1:]) {
+			switch strings.ToLower(after) {
 			case "text":
 				t = gh.ItemValueTypeText
 			case "number":
@@ -49,7 +49,7 @@ func parseColumnMappings(args []string) []columnMapping {
 				known = false
 			}
 			if known {
-				m.FieldName = arg[:i]
+				m.FieldName = before
 				m.Type = &t
 			}
 		}

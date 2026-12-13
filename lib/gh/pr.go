@@ -18,11 +18,9 @@ func (r Repo) ListAllPullRequests(state string, cb func([]*github.PullRequest, *
 	client, ctx := r.NewClient()
 
 	opts := &github.PullRequestListOptions{
-		State: state,
-		ListOptions: github.ListOptions{
-			Page:    1,
-			PerPage: 100,
-		},
+		State:   state,
+		Page:    1,
+		PerPage: 100,
 	}
 
 	for {
@@ -103,7 +101,7 @@ func (r Repo) GetPullRequestReviewComments(pr int) ([]*github.PullRequestComment
 	client, ctx := r.NewClient()
 
 	var all []*github.PullRequestComment
-	opts := &github.PullRequestListCommentsOptions{ListOptions: github.ListOptions{PerPage: 100}}
+	opts := &github.PullRequestListCommentsOptions{PerPage: 100}
 	for {
 		comments, resp, err := client.PullRequests.ListComments(ctx, r.Owner, r.Name, pr, opts)
 		if err != nil {
